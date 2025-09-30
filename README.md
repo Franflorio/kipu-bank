@@ -94,27 +94,6 @@
 
 > **Nota:** Enviar ETH directo al contrato (Low-level interactions) **revierte** con `DirectETHNotAllowed()`. Todos los depósitos deben pasar por `deposit()` para respetar `bankCap`.
 
-### Ethers.js (script de ejemplo)
-
-```js
-import { ethers } from "ethers";
-
-const provider = new ethers.JsonRpcProvider(process.env.SEPOLIA_RPC_URL);
-const wallet = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
-const kb = new ethers.Contract(KIPU_BANK_ADDRESS, KIPU_BANK_ABI, wallet);
-
-// Depositar 0.1 ETH
-await (await kb.deposit({ value: ethers.parseEther("0.1") })).wait();
-
-// Ver saldo
-const bal = await kb.balanceOf(await wallet.getAddress());
-console.log("Mi saldo:", ethers.formatEther(bal));
-
-// Retirar 0.05 ETH (si withdrawCap >= 0.05)
-await (await kb.withdraw(ethers.parseEther("0.05"))).wait();
-```
-
----
 
 ## 🧪 Comportamientos esperados / Errores comunes
 
@@ -139,7 +118,7 @@ await (await kb.withdraw(ethers.parseEther("0.05"))).wait();
 
 ## 🧾 Dirección y verificación
 
-- **Dirección del contrato (Sepolia testnet):**0x5e6AD5Fe713C15E4FB482468b2361FD57de64793 
+- **Dirección del contrato (Sepolia testnet):** _[0x5e6AD5Fe713C15E4FB482468b2361FD57de64793]_
 - **Código verificado:** _[https://sepolia.etherscan.io/address/0x28109450F21dA5e4EeeeE1e4317d623C259a07F6]_ 
 
 ---
