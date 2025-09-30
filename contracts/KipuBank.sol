@@ -47,7 +47,7 @@ contract KipuBank {
     /// @notice Tipo de operación para eventos
     enum OperationType { DEPOSIT, WITHDRAW }
 
-    // ========= Errores personalizados =========
+    // ========= Errores =========
 
     /// @notice El monto no puede ser cero.
     error ZeroAmount();
@@ -103,8 +103,6 @@ contract KipuBank {
         uint256 balance,
         OperationType indexed opType
     );
-
-    // ========= Constructor =========
 
     // ========= Constructor =========
     /// @param bankCap_ Capacidad global (suma de saldos) en wei
