@@ -128,9 +128,7 @@ contract KipuBank {
         _;
         _entered = false;
     }
-
     // ========= Funciones principales =========
-
     /// @notice Deposita ETH en tu bóveda personal
     /// @dev Acepta solo montos > 0 y respeta la capacidad global disponible
     function deposit() external payable {
@@ -192,7 +190,6 @@ contract KipuBank {
         );
     }
 
-    // ========= Lecturas (view) =========
 
     /// @notice Devuelve el saldo de la bóveda de `account`.
         function balanceOf(address account) external view returns (uint256) {
@@ -204,7 +201,6 @@ contract KipuBank {
         return _accountedTotal;
     }
 
-    // ========= Interna/Privada =========
 
     /// @dev Envía ETH usando `call`, revierte en fallo.
     function _safeTransferETH(address payable to, uint256 amount) private {
@@ -212,7 +208,6 @@ contract KipuBank {
         if (!ok) revert TransferFailed();
     }
 
-    // ========= Defensas (rechazo de ETH directo) =========
 
     /// @notice Rechaza ETH enviado sin función (protege la contabilidad de `bankCap`).
     receive() external payable {
